@@ -6,6 +6,7 @@ from helpers import normalize_message, normalize_message, normalize_person, norm
 from datetime import datetime
 
 from models import (
+    ChatSpaceModel,
     MemberModel,
     MessageModel,
     SpaceModel,
@@ -28,6 +29,33 @@ async def get_spaces() -> dict[str, list[SpaceModel]]:
     spaces: list[SpaceModel] = []
     for response in page_result:
         spaces.append(normalize_space(response))
+    return {"spaces": spaces}
+
+
+@mcp.tool()
+async def get_chats(include_members: bool = True) -> dict[str, list[ChatSpaceModel]]:
+    """
+    List group chats and direct messages.
+
+    By default, includes human members and their display names. Fetching members
+    requires additional API calls per chat and may be slow. Set include_members
+    to false to skip those calls; members will be null rather than an empty list.
+    Display names may be empty. Chats appear only after their first message.
+    """
+    request = google_chat.ListSpacesRequest(
+        filter='space_type = "GROUP_CHAT" OR space_type = "DIRECT_MESSAGE"'
+    )
+    chats = google_chat_client.list_spaces(request)
+    spaces = []
+    for chat in chats:
+        members = (await get_members(chat.name))["members"] if include_members else None
+        spaces.append(
+            ChatSpaceModel(
+                **normalize_space(chat).model_dump(),
+                space_type=chat.space_type.name,
+                members=members,
+            )
+        )
     return {"spaces": spaces}
 
 

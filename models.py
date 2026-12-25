@@ -40,3 +40,8 @@ class MemberModel(BaseModel):
     type: str = ""
     role: str = ""
     state: str = ""
+
+
+class ChatSpaceModel(SpaceModel):
+    space_type: str
+    members: list[MemberModel] | None = None

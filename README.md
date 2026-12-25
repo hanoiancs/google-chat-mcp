@@ -68,3 +68,9 @@ uv run auth.py
   }
 }
 ```
+
+The `get_spaces` tool lists named spaces. Use `get_chats` to list group chats
+and direct messages, including their space type and human members by default.
+Fetching members requires additional API calls and may be slow; pass
+`include_members: false` to skip them (`members` will be null). Chats appear
+only after their first message has been sent; display names may be empty.
