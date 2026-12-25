@@ -12,3 +12,6 @@ google-credentials.json
 credentials.json
 token.json
 secret.json
+
+.mcp.json
+.vscode

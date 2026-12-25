@@ -1,4 +1,4 @@
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from google.apps import chat_v1 as google_chat 
 from auth import google_chat_client 
 from db import fetch_people
@@ -11,7 +11,7 @@ from models import (
     SpaceModel,
 )
 
-mcp = FastMCP("GoogleChatMCP", stateless_http=False, json_response=True)
+mcp = MCPServer("GoogleChatMCP")
 
 
 @mcp.tool()
